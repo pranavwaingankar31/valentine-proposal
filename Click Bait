@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Totally Not a Scam 😇</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.page { display: none; text-align: center; }
+.active { display: block; }
+
+button {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+}
+
+.scam-btn {
+  background: black;
+  color: #00ffcc;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+.yes-btn {
+  background: #ff1e56;
+  color: white;
+  box-shadow: 0 0 25px pink;
+  animation: pulse 1.5s infinite;
+}
+
+.no-btn {
+  background: #333;
+  color: white;
+  position: absolute;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.chat {
+  background: #fff;
+  color: #000;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 300px;
+  margin: auto;
+  font-size: 1.1rem;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="loveme.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LANDING -->
+<div class="page active" id="landing">
+  <h1>⚠️ Suspicious Link</h1>
+  <p>This looks like a scam 👀</p>
+  <button class="scam-btn" onclick="openChat()">Open Scam Link</button>
+</div>
+
+<!-- CHAT -->
+<div class="page" id="chat">
+  <div class="chat" id="chatBox"></div>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page" id="proposal">
+  <h1>Hi Piyu ❤️</h1>
+  <p>Will you be my Valentine? 💌</p>
+
+  <div style="position:relative; height:120px; margin-top:30px;">
+    <button class="yes-btn" onclick="yes()">YES 😍</button>
+    <button class="no-btn" id="noBtn">NO 🙄</button>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="page" id="celebrate">
+  <h1>🎉 CONGRATULATIONS 🎉</h1>
+  <p>Abey Manda Badak !!! 🐒😂  
+     You’re officially my Valentine ❤️</p>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+function openChat() {
+  landing.classList.remove('active');
+  chat.classList.add('active');
+  typeMessage("Hey 👋\n\nSocha tha scam hai…\nPar yeh dil ka attack nikla ❤️");
+}
+
+function typeMessage(text) {
+  let i = 0;
+  chatBox.innerHTML = "";
+  const interval = setInterval(() => {
+    chatBox.innerHTML += text.charAt(i);
+    i++;
+    if (i === text.length) {
+      clearInterval(interval);
+      setTimeout(() => {
+        chat.classList.remove('active');
+        proposal.classList.add('active');
+      }, 1500);
+    }
+  }, 50);
+}
+
+// NO BUTTON TROLLING
+const noBtn = document.getElementById("noBtn");
+const insults = [
+  "Nice try 😏",
+  "Abey Manda Badak !!! 🐒",
+  "Ye button kaam ka nahi 😈",
+  "Dil se YES dabao 😌"
+];
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.animation = "shake 0.3s";
+  noBtn.innerText = insults[Math.floor(Math.random() * insults.length)];
+  noBtn.style.left = Math.random() * 250 + "px";
+  noBtn.style.top = Math.random() * 80 + "px";
+});
+
+// YES
+function yes() {
+  proposal.classList.remove('active');
+  celebrate.classList.add('active');
+  startConfetti();
+}
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const conf = Array.from({length:150}, () => ({
+  x: Math.random()*canvas.width,
+  y: Math.random()*canvas.height,
+  r: Math.random()*6+2,
+  c: `hsl(${Math.random()*360},100%,70%)`
+}));
+
+function startConfetti() {
+  setInterval(() => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    conf.forEach(p => {
+      ctx.beginPath();
+      ctx.fillStyle = p.c;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+      p.y += 3;
+      if(p.y > canvas.height) p.y = 0;
+    });
+  }, 20);
+}
+</script>
+
+</body>
+</html>
